@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RISA · Sponsorship Growth Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=4">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="wordmark">RISA</span><span class="sub">Sponsorship Growth Center</span></div>
+  <nav id="tabs">
+    <button data-tab="overview" class="on">Overview</button>
+    <button data-tab="campaigns">Campaigns</button>
+    <button data-tab="pipeline">Pipeline</button>
+    <button data-tab="brands">Brands</button>
+    <button data-tab="plan">Plan &amp; tasks</button>
+    <button data-tab="data">Data &amp; settings</button>
+  </nav>
+  <div class="controls">
+    <label class="asof">As of <input type="date" id="asof"></label>
+    <label class="toggle" title="Switch off to see the original dataset only"><input type="checkbox" id="incApp" checked> app changes</label>
+    <button id="openCopilot" class="btn ink">Ask the copilot</button>
+  </div>
+</header>
+<div id="banner" class="banner" hidden></div>
+<main id="view"></main>
+
+<aside id="copilot" class="copilot" aria-label="AI copilot">
+  <div class="cp-head">
+    <div><b>Copilot</b><span class="muted small" id="cpModel"></span></div>
+    <div><button class="link" id="cpNew">New chat</button><button class="x" id="cpClose" aria-label="Close">×</button></div>
+  </div>
+  <div class="cp-msgs" id="cpMsgs"></div>
+  <div class="cp-chips" id="cpChips"></div>
+  <form class="cp-form" id="cpForm">
+    <textarea id="cpInput" rows="2" placeholder="Ask about pipeline, campaigns, cash, a brand…"></textarea>
+    <button class="btn ink" id="cpSend">Send</button>
+  </form>
+</aside>
+
+<div id="modal" class="modal" hidden><div class="sheet" id="sheet"></div></div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/config.js?v=4"></script>
+<script src="js/engine.js?v=4"></script>
+<script src="js/plan.js?v=4"></script>
+<script src="js/store.js?v=4"></script>
+<script src="js/charts.js?v=4"></script>
+<script src="js/ui.js?v=4"></script>
+<script src="js/copilot.js?v=4"></script>
+</body>
+</html>
