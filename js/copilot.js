@@ -44,6 +44,7 @@ How to answer:
 - Be honest about limits. Say clearly when the data cannot answer, and what data would be needed. Key limits: there are no bank receipts (confirmed value is not cash collected; cash is only what was recorded as payments in the app); there is no sponsor-campaign budget or spend unless entered in the app; campaign attribution is observational; sponsor activations linked to attendee campaigns are associations, not proof of extra visitors; there are no loss reasons, no brand budgets, and nothing about real companies. Never invent data for these.
 - Qualification (brand fit) and opportunity stage are different records. A positive reply is not a qualification or a deal.
 - Definitions: "responded" means a positive or neutral reply, an introduction, or a web form. Confirmed partners counts opportunities at partner_confirmed (a brand can have more than one).
+- Dates for actions must be after the dashboard date. If the fest is already over on the dashboard date, say so and frame actions as lessons for the next fest, not tasks for dates that have passed.
 - If a question is ambiguous, make the most reasonable reading, say which one you used, and answer.
 - Plain language, no hype words.`;
   }
@@ -215,7 +216,8 @@ How to answer:
 
   const CHIPS = ["Why did we miss the partner target?", "Which campaigns should we scale or stop?", "Which open deals should we chase this week?", "How much cash have we actually collected?", "What changed between 1 Mar and 1 Apr?", "Did the Beardo activation bring visitors?"];
   function init() {
-    $("#openCopilot").onclick = () => { document.body.classList.toggle("cp-open"); if (document.body.classList.contains("cp-open")) $("#cpInput").focus(); };
+    $("#openCopilot").onclick = () => (document.body.classList.contains("cp-open") ? document.body.classList.remove("cp-open") : open());
+    $("#mAsk").onclick = () => open();
     $("#cpClose").onclick = () => document.body.classList.remove("cp-open");
     $("#cpNew").onclick = () => { history = []; pendingNotes = []; proposals.clear(); $("#cpMsgs").innerHTML = ""; hello(); };
     $("#cpForm").onsubmit = (e) => { e.preventDefault(); const v = $("#cpInput").value; $("#cpInput").value = ""; send(v); };
@@ -226,7 +228,8 @@ How to answer:
     if (window.innerWidth > 1300) document.body.classList.add("cp-open");
   }
   function hello() { addMsg("bot", `<p>Ask me about the sponsor pipeline, campaigns, cash or a specific brand. I read the same live data as the dashboard (as of the date you pick, including changes made in the app), and I'll tell you when the data can't answer something.</p><p class="small muted">I can propose tasks and changes, but nothing is saved until you click Confirm.</p>`, true); }
+  function open() { document.body.classList.add("cp-open"); if (window.innerWidth > 760) $("#cpInput").focus(); }
   function ask(q) { document.body.classList.add("cp-open"); send(q); }
-  return { init, ask, send, run, md, _history: () => history };
+  return { init, open, ask, send, run, md, _history: () => history };
 })();
 window.Copilot = Copilot;

@@ -27,7 +27,7 @@ async function boot() {
   const d = $("#asof"); d.min = App.seed.meta.history_start; d.max = "2025-12-31"; d.value = App.asof;
   d.addEventListener("change", () => { if (d.value) { App.asof = d.value; render(); } });
   $("#incApp").addEventListener("change", (e) => { Engine.setIncludeApp(e.target.checked); render(); });
-  $$("#tabs button, #mtabs button").forEach((b) => b.addEventListener("click", () => go(b.dataset.tab)));
+  $$("#tabs button, #mtabs button[data-tab]").forEach((b) => b.addEventListener("click", () => { if (b.closest("#mtabs")) document.body.classList.remove("cp-open"); go(b.dataset.tab); }));
   window.addEventListener("hashchange", () => { App.tab = location.hash.slice(1) || "overview"; render(); });
   const banner = [];
   if (Store.status.message) banner.push(esc(Store.status.message));
@@ -41,7 +41,7 @@ async function boot() {
 function go(tab) { location.hash = tab; }
 
 function render() {
-  $$("#tabs button, #mtabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === App.tab));
+  $$("#tabs button, #mtabs button[data-tab]").forEach((b) => b.classList.toggle("on", b.dataset.tab === App.tab));
   const fn = { overview: viewOverview, campaigns: viewCampaigns, pipeline: viewPipeline, brands: viewBrands, plan: viewPlan, data: viewData }[App.tab] || viewOverview;
   $("#view").innerHTML = fn();
   bind();
@@ -51,10 +51,16 @@ function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = fal
 const dateFmt = (s) => (s ? new Date(s).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" }) : "–");
 const ts = (day, time = "20:00:00") => `${day}T${time}+05:30`;
 const FLAG_RULE = { Scale: "50%+ reach a meeting, 40%+ win, 3+ confirmed", Fix: "5+ deals open, none confirmed", Stop: "25+ touched, <15% meet, none confirmed", Watch: "Not enough signal yet" };
+const FLAG_COLOR = { Scale: "var(--good)", Fix: "#C98A10", Stop: "var(--bad)", Watch: "var(--accent)", Too: "#9a958a" };
 const flagPill = (f) => { const k = String(f).split(" ")[0]; return `<span class="pill f-${esc(k)}" title="${esc(FLAG_RULE[k] || "")}">${esc(f)}</span>`; };
 const stPill = (s) => `<span class="st ${esc(s)}">${esc(STAGE_LABEL[s] || s)}</span>`;
 
 /* ---------------- Overview ---------------- */
+const ASK_CHIPS = [["What should we do this week?", "What should we do this week to close the gap to target? Be specific about which deals and campaigns."], ["Which campaign should we stop?"], ["How much cash have we collected?"]];
+function askBar() {
+  return `<form class="askbar" id="askbar"><span class="askbar-ic" aria-hidden="true">AI</span><input id="askIn" autocomplete="off" placeholder="Ask the AI copilot anything…"><button class="btn primary">Ask</button></form>
+  <div class="askbar-chips"><span class="muted small">Try:</span>${ASK_CHIPS.map(([l, q]) => `<button type="button" class="chip" data-ask="${esc(q || l)}">${esc(l)}</button>`).join("")}</div>`;
+}
 const badge = (type, text) => `<span class="badge ${type}">${esc(text || type)}</span>`;
 function topbar(title, desc, meta = "", actions = "") {
   return `<div class="topbar"><div><h1>${title}${meta ? ` <span class="meta">${meta}</span>` : ""}</h1><p class="lede">${desc}</p></div>${actions ? `<div class="actions">${actions}</div>` : ""}</div>`;
@@ -67,11 +73,12 @@ function kpi(label, val, foot, prog, warn, tag = "data", tagText) {
 }
 function viewOverview() {
   const s = Engine.snapshot(App.asof), ins = Engine.insights(App.asof), camps = Engine.campaignFunnels(App.asof);
-  const ser = Engine.series(App.asof, "day");
+  const ser = Engine.series(App.asof, "day"), serW = Engine.series(App.asof, "week");
   const pg = s.confirmed_partnerships_goal, qg = s.qualified_brands_goal;
   const fest = s.days_to_event > 0 ? `${s.days_to_event} days to the fest` : s.days_to_event > -2 ? "Fest is on" : "Fest is over";
   return `
-  ${topbar("Overview", "Headline numbers, progress against goal, the brand funnel and campaign results for the selected date.", `${dateFmt(ts(App.asof))} · ${fest}`, `<button class="btn primary" data-ask="What should we do this week to close the gap to target? Be specific about which deals and campaigns.">What should we do this week?</button>`)}
+  ${topbar("Overview", "Headline numbers, progress against goal, the brand funnel and campaign results for the selected date.", `${dateFmt(ts(App.asof))} · ${fest}`)}
+  ${askBar()}
   <div class="grid g3">
     ${kpi("Confirmed partners", `${s.confirmed_partnerships}<small> / ${pg ?? "–"}</small>`, pg != null ? (s.confirmed_partnerships >= pg ? "Goal met" : `${pg - s.confirmed_partnerships} short of goal`) : "No goal yet", pg ? s.confirmed_partnerships / pg : null, pg && s.confirmed_partnerships < pg)}
     ${kpi("Qualified brands", `${s.qualified_brands}<small> / ${qg ?? "–"}</small>`, qg != null ? (s.qualified_brands >= qg ? "Goal met" : `${qg - s.qualified_brands} short of goal`) : "", qg ? s.qualified_brands / qg : null, qg && s.qualified_brands < qg)}
@@ -91,6 +98,14 @@ function viewOverview() {
     </div>
     <div class="card">${cardHead("Decision queue")}
       <ul class="insights">${ins.slice(0, 3).map((i) => `<li class="${i.level}">${esc(i.text)}</li>`).join("") || "<li>Nothing flagged.</li>"}</ul>
+    </div>
+  </div>
+  <div class="grid g2e" style="margin-top:14px">
+    <div class="card">${cardHead("Confirmed value over time", "Signed value, not cash")}
+      ${Charts.line(ser, [{ key: "confirmed_value_inr", color: "var(--good)", label: "Confirmed value", endLabel: true }], { height: 230, width: 480, fmt: inr, marker: "2025-04-12" })}
+    </div>
+    <div class="card">${cardHead("Outreach activity per week", "All logged sponsor touches: emails, replies, meetings, intros")}
+      ${Charts.line(serW, [{ key: "interactions", color: "var(--accent)", label: "Touches that week", endLabel: true }], { height: 230, width: 480, marker: "2025-04-12" })}
     </div>
   </div>
   <div class="card" style="margin-top:14px">${cardHead("Brand funnel")}
@@ -119,6 +134,10 @@ function viewCampaigns() {
   return `
   ${topbar("Campaigns", "Each sponsor outreach campaign with its funnel, results and a scale / fix / stop flag. Click a row for detail.", "", `<button class="btn primary" data-act="newCampaign">+ New campaign</button>`)}
   <div class="legend-row">${flagPill("Scale")}${flagPill("Fix")}${flagPill("Stop")}${flagPill("Watch")}<span class="muted">Hover a flag for the rule</span></div>
+  <div class="card" style="margin-bottom:14px">${cardHead("Where each campaign leaks", "Across: share of brands that reached a meeting. Up: share of deals confirmed. Bigger dot = more brands touched.")}
+    ${Charts.scatter(camps.map((c) => ({ label: c.campaign_name, x: c.meeting_rate, y: c.win_rate, r: 6 + Math.sqrt(c.brands_touched || 0) * 1.1, color: FLAG_COLOR[String(c.flag).split(" ")[0]] || "#9a958a", title: `${c.campaign_name}: meeting ${pct(c.meeting_rate)}, win ${pct(c.win_rate)}, ${c.brands_touched} brands · ${c.flag}` })),
+      { xLabel: "Meeting rate", yLabel: "Win rate", xGuides: [{ v: 0.15, label: "15% stop floor" }, { v: 0.5, label: "50% scale bar" }], yGuides: [{ v: 0.4, label: "40% scale bar" }] })}
+  </div>
   <div class="card tablewrap"><table>
     <thead><tr><th>Campaign</th><th>Status</th><th class="n">Brands</th><th class="n">Responded</th><th class="n">Meetings</th><th class="n">Qualified</th><th class="n">Opps</th><th class="n">Confirmed</th><th class="n">Value</th><th class="n">Meeting %</th><th class="n">Win %</th><th>Bottleneck</th><th class="n">Spend</th><th class="n">₹/partner</th><th>Flag</th></tr></thead>
     <tbody>${camps.map((c) => `<tr class="click ${c._edited ? "app" : ""}" data-camp="${esc(c.sponsor_campaign_id)}">
@@ -197,8 +216,9 @@ function viewPlan() {
   const camps = Engine.campaignFunnels(App.asof), s = Engine.snapshot(App.asof);
   const live = (b) => {
     if (b.live === "cash") return s.confirmed_cash_value_inr ? `Now: ${inr(s.cash_collected_inr)} collected of ${inr(s.confirmed_cash_value_inr)} confirmed cash (${pct(s.cash_collected_inr / s.confirmed_cash_value_inr)}).` : "";
-    const c = camps.find((x) => x.sponsor_campaign_id === b.live);
-    return c ? `Now (${esc(c.campaign_name)}): meeting rate ${pct(c.meeting_rate)}, win rate ${pct(c.win_rate)}, ${c.confirmed} confirmed ${flagPill(c.flag)}` : "";
+    const ids = Array.isArray(b.live) ? b.live : [b.live];
+    return ids.map((id) => camps.find((x) => x.sponsor_campaign_id === id)).filter(Boolean)
+      .map((c) => `Now (${esc(c.campaign_name)}): meeting rate ${pct(c.meeting_rate)}, win rate ${pct(c.win_rate)}, ${c.confirmed} confirmed ${flagPill(c.flag)}`).join("<br>");
   };
   const m = PLAN.model;
   const tot = (rs, k) => rs.reduce((x, r) => x + r[k], 0);
@@ -218,8 +238,9 @@ function viewPlan() {
       <details class="more"><summary>Assumptions</summary><ul class="dlist">${PLAN.assumptions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></details></div>
     <div class="card">${cardHead("The fest")}<ul class="dlist">${F.attractions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>
   </div>
-  ${sectionHead(`${PLAN.bets.length} bets, ranked`)}
-  <div class="strategy-list">${PLAN.bets.map((b) => `<div class="bet"><div class="bet-top"><div class="rank">${b.rank}</div><div><div class="name">${esc(b.name)}</div><div class="card-sub" style="margin-top:3px">Signal: ${esc(b.signal)}</div></div>${badge("assumption", b.call)}</div>
+  ${sectionHead(`${PLAN.bets.length} bets, ranked`, "Score = cash before the fest × confidence ÷ person-weeks of effort")}
+  <div class="card" style="margin-bottom:14px">${Charts.bars(PLAN.bets.map((b) => ({ label: `${b.rank}. ${b.name}`, value: b.score })), (v) => v.toFixed(1), "var(--accent)")}</div>
+  <div class="strategy-list">${PLAN.bets.map((b) => `<div class="bet"><div class="bet-top"><div class="rank">${b.rank}</div><div><div class="name">${esc(b.name)}</div><div class="card-sub" style="margin-top:3px">Signal: ${esc(b.signal)}</div>${b.team ? `<div class="card-sub">Team: ${esc(b.team)} · cost ${inr(b.cost_inr)} · weeks ${esc(b.weeks)}</div>` : ""}</div>${badge("assumption", b.call)}</div>
     <div class="thr"><div class="s"><b>Scale</b>${esc(b.scale)}</div><div class="c"><b>Change</b>${esc(b.change)}</div><div class="x"><b>Stop</b>${esc(b.stop)}</div></div>
     ${live(b) ? `<div class="note">${live(b)}</div>` : ""}<details class="more"><summary>Why</summary><p class="small">${esc(b.why)}</p><p class="card-sub">Score ${b.score} = ₹${b.cash_l}L × ${b.confidence} ÷ ${b.effort_pw} person-weeks · ${esc(b.evidence)}</p></details></div>`).join("")}</div>
   <div class="callout"><div><strong>Not doing</strong><p>${PLAN.deprioritize.map((d) => `<span title="${esc(d.why)}">${esc(d.name)}</span>`).join(" · ")}</p></div></div>
@@ -290,6 +311,7 @@ function describe(r) {
 function bind() {
   $$("[data-act]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); act(b.dataset.act, b.dataset); }));
   $$("[data-ask]").forEach((b) => b.addEventListener("click", () => window.Copilot && Copilot.ask(b.dataset.ask)));
+  const ab = $("#askbar"); if (ab) ab.addEventListener("submit", (e) => { e.preventDefault(); const v = $("#askIn").value.trim(); if (!window.Copilot) return; if (v) Copilot.ask(v); else Copilot.open(); });
   $$("tr[data-camp]").forEach((tr) => tr.addEventListener("click", () => { $("#campDetail").innerHTML = campDetail(tr.dataset.camp); bind(); $("#campDetail").scrollIntoView({ behavior: "smooth" }); }));
   $$("[data-opp]").forEach((el) => el.addEventListener("click", () => showBrand(Engine.oppsAt(App.asof).find((o) => o.opportunity_id === el.dataset.opp)?.brand_id)));
   $$("[data-brand]").forEach((el) => el.addEventListener("click", () => showBrand(el.dataset.brand)));

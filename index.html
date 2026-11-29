@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=7">
+<link rel="stylesheet" href="app.css?v=8">
 </head>
 <body>
 <div class="shell">
@@ -22,7 +22,7 @@
       <button data-tab="plan">Plan &amp; tasks</button>
       <button data-tab="data">Data &amp; settings</button>
     </nav>
-    <button id="openCopilot" class="btn primary cp-launch">Ask the copilot</button>
+    <button id="openCopilot" class="btn primary cp-launch">Ask AI anything</button>
     <div class="side-controls">
       <div class="control"><label for="asof">Snapshot · end of day IST</label><input type="date" id="asof"></div>
       <label class="toggle" title="Switch off to see the original dataset only"><input type="checkbox" id="incApp" checked> Include app changes</label>
@@ -35,23 +35,24 @@
   </main>
 </div>
 <nav class="mobile-nav" id="mtabs">
-  <button data-tab="overview">Overview</button>
+  <button data-tab="overview">Home</button>
   <button data-tab="campaigns">Campaigns</button>
   <button data-tab="pipeline">Pipeline</button>
   <button data-tab="brands">Brands</button>
   <button data-tab="plan">Plan</button>
   <button data-tab="data">Data</button>
+  <button type="button" id="mAsk" class="m-ask" aria-label="Ask the AI copilot">Ask AI</button>
 </nav>
 
 <aside id="copilot" class="copilot" aria-label="AI copilot">
   <div class="cp-head">
-    <div><strong>Growth Analyst Copilot</strong><div class="card-sub">Grounded in the selected snapshot<span id="cpModel"></span></div></div>
+    <div><strong>AI copilot · ask anything</strong><div class="card-sub">Answers from the same data as the dashboard<span id="cpModel"></span></div></div>
     <div class="row"><button class="btn ghost small" id="cpNew">New chat</button><button class="close" id="cpClose" aria-label="Close">×</button></div>
   </div>
   <div class="cp-msgs" id="cpMsgs"></div>
   <div class="cp-foot">
     <form class="cp-form" id="cpForm">
-      <textarea id="cpInput" rows="2" placeholder="e.g. Which campaign should we stop, and add a task for it?"></textarea>
+      <textarea id="cpInput" rows="2" placeholder="Ask anything, e.g. which campaign should we stop?"></textarea>
       <button class="btn primary" id="cpSend">Send</button>
     </form>
     <div class="cp-chips suggestions" id="cpChips"></div>
@@ -61,12 +62,12 @@
 <div id="modal" class="modal" hidden><div class="sheet" id="sheet"></div></div>
 <div id="toast" class="toast" hidden></div>
 
-<script src="js/config.js?v=7"></script>
-<script src="js/engine.js?v=7"></script>
-<script src="js/plan.js?v=7"></script>
-<script src="js/store.js?v=7"></script>
-<script src="js/charts.js?v=7"></script>
-<script src="js/ui.js?v=7"></script>
-<script src="js/copilot.js?v=7"></script>
+<script src="js/config.js?v=8"></script>
+<script src="js/engine.js?v=8"></script>
+<script src="js/plan.js?v=8"></script>
+<script src="js/store.js?v=8"></script>
+<script src="js/charts.js?v=8"></script>
+<script src="js/ui.js?v=8"></script>
+<script src="js/copilot.js?v=8"></script>
 </body>
 </html>

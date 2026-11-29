@@ -2,37 +2,26 @@
  "base": {
   "tiers": [
    {
-    "tier": "Title sponsor",
-    "price": 4000000,
-    "prospects": 10,
-    "meetings": 6,
-    "proposals": 4,
-    "signed": 1,
-    "value": 4000000,
-    "meeting_rate": 0.6,
-    "close_rate": 0.25
-   },
-   {
     "tier": "Associate ('powered by')",
     "price": 1500000,
-    "prospects": 20,
-    "meetings": 9,
-    "proposals": 5,
-    "signed": 3,
-    "value": 4500000,
-    "meeting_rate": 0.45,
-    "close_rate": 0.6
+    "prospects": 15,
+    "meetings": 7,
+    "proposals": 4,
+    "signed": 2,
+    "value": 3000000,
+    "meeting_rate": 0.47,
+    "close_rate": 0.5
    },
    {
     "tier": "Category partners",
     "price": 500000,
-    "prospects": 45,
-    "meetings": 28,
-    "proposals": 19,
-    "signed": 10,
-    "value": 5000000,
-    "meeting_rate": 0.62,
-    "close_rate": 0.53
+    "prospects": 35,
+    "meetings": 20,
+    "proposals": 13,
+    "signed": 8,
+    "value": 4000000,
+    "meeting_rate": 0.57,
+    "close_rate": 0.62
    },
    {
     "tier": "Event & stage partners",
@@ -48,134 +37,129 @@
    {
     "tier": "Standard partners",
     "price": 90000,
-    "prospects": 120,
-    "meetings": 75,
-    "proposals": 55,
-    "signed": 42,
-    "value": 3780000,
-    "meeting_rate": 0.62,
-    "close_rate": 0.76
+    "prospects": 110,
+    "meetings": 70,
+    "proposals": 52,
+    "signed": 40,
+    "value": 3600000,
+    "meeting_rate": 0.64,
+    "close_rate": 0.77
    }
   ],
   "totals": {
-   "prospects": 235,
-   "meetings": 148,
-   "proposals": 103,
-   "signed": 68,
-   "value": 20280000
+   "prospects": 200,
+   "meetings": 127,
+   "proposals": 89,
+   "signed": 62,
+   "value": 13600000
   },
-  "cash_signed": 17846400,
-  "cash_collected": 15169440,
-  "target": 15000000,
-  "vs_amity_top5": 0.83
+  "cash_signed": 11968000,
+  "cash_collected": 10172800,
+  "target": 10000000,
+  "vs_amity_top5": 0.56
  },
  "stretch": {
   "tiers": [
    {
     "tier": "Title sponsor",
-    "price": 5000000,
-    "prospects": 12,
-    "meetings": 8,
-    "proposals": 5,
+    "price": 4000000,
+    "prospects": 10,
+    "meetings": 6,
+    "proposals": 4,
     "signed": 1,
-    "value": 5000000,
-    "meeting_rate": 0.67,
-    "close_rate": 0.2
+    "value": 4000000,
+    "meeting_rate": 0.6,
+    "close_rate": 0.25
    },
    {
     "tier": "Associate ('powered by')",
     "price": 1500000,
-    "prospects": 24,
-    "meetings": 12,
-    "proposals": 7,
-    "signed": 4,
-    "value": 6000000,
-    "meeting_rate": 0.5,
-    "close_rate": 0.57
+    "prospects": 22,
+    "meetings": 10,
+    "proposals": 6,
+    "signed": 3,
+    "value": 4500000,
+    "meeting_rate": 0.45,
+    "close_rate": 0.5
    },
    {
     "tier": "Category partners",
     "price": 500000,
-    "prospects": 55,
-    "meetings": 35,
-    "proposals": 25,
-    "signed": 14,
-    "value": 7000000,
-    "meeting_rate": 0.64,
-    "close_rate": 0.56
+    "prospects": 42,
+    "meetings": 25,
+    "proposals": 17,
+    "signed": 10,
+    "value": 5000000,
+    "meeting_rate": 0.6,
+    "close_rate": 0.59
    },
    {
     "tier": "Event & stage partners",
     "price": 250000,
-    "prospects": 45,
+    "prospects": 46,
     "meetings": 34,
-    "proposals": 24,
-    "signed": 15,
-    "value": 3750000,
-    "meeting_rate": 0.76,
-    "close_rate": 0.62
+    "proposals": 23,
+    "signed": 14,
+    "value": 3500000,
+    "meeting_rate": 0.74,
+    "close_rate": 0.61
    },
    {
     "tier": "Standard partners",
     "price": 90000,
-    "prospects": 135,
-    "meetings": 88,
-    "proposals": 66,
-    "signed": 50,
-    "value": 4500000,
-    "meeting_rate": 0.65,
+    "prospects": 120,
+    "meetings": 77,
+    "proposals": 58,
+    "signed": 44,
+    "value": 3960000,
+    "meeting_rate": 0.64,
     "close_rate": 0.76
    }
   ],
   "totals": {
-   "prospects": 271,
-   "meetings": 177,
-   "proposals": 127,
-   "signed": 84,
-   "value": 26250000
+   "prospects": 240,
+   "meetings": 152,
+   "proposals": 108,
+   "signed": 72,
+   "value": 20960000
   },
-  "cash_signed": 23625000,
-  "cash_collected": 21262500,
-  "target": 21000000,
-  "vs_amity_top5": 1.17
+  "cash_signed": 18444800,
+  "cash_collected": 15678080,
+  "target": 15000000,
+  "vs_amity_top5": 0.83
  },
  "sources": [
   {
    "strategy": "Renew & upgrade 2025 partners",
    "deals": 14,
-   "signed_value": 3860000,
-   "cash_prefest": 2887280
+   "signed_value": 3450000,
+   "cash_prefest": 2580600
   },
   {
-   "strategy": "Alumni & agency warm-intro engine",
-   "deals": 20,
-   "signed_value": 4900000,
-   "cash_prefest": 3665200
+   "strategy": "Warm introductions (alumni, agencies, creators, clubs)",
+   "deals": 36,
+   "signed_value": 6250000,
+   "cash_prefest": 4675000
   },
   {
-   "strategy": "Creator & college-club referrals",
-   "deals": 18,
-   "signed_value": 1940000,
-   "cash_prefest": 1451120
-  },
-  {
-   "strategy": "Title & associate packages (pronite-led)",
-   "deals": 4,
-   "signed_value": 8500000,
-   "cash_prefest": 6358000
+   "strategy": "Big packages around the pronite",
+   "deals": 2,
+   "signed_value": 3000000,
+   "cash_prefest": 2244000
   },
   {
    "strategy": "Inbound partner page (keep running)",
-   "deals": 10,
-   "signed_value": 900000,
-   "cash_prefest": 673200
+   "deals": 9,
+   "signed_value": 810000,
+   "cash_prefest": 605880
   },
   {
    "strategy": "Cold account-based test",
-   "deals": 2,
-   "signed_value": 180000,
-   "cash_prefest": 134640
+   "deals": 1,
+   "signed_value": 90000,
+   "cash_prefest": 67320
   }
  ],
- "cash_terms_uplift": 4461600
+ "cash_terms_uplift": 2992000,
+ "barter_costs_covered": 1200000
 }
