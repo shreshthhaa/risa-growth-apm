@@ -14,7 +14,7 @@ const Charts = (() => {
     let g = "";
     for (let i = 0; i <= ticks; i++) {
       const v = (max / ticks) * i;
-      g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3ddcc" stroke-width="1"/><text x="${L - 6}" y="${y(v) + 3}" text-anchor="end">${esc(fmt(Math.round(v)))}</text>`;
+      g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#D8D2C4" stroke-width="1"/><text x="${L - 6}" y="${y(v) + 3}" text-anchor="end">${esc(fmt(Math.round(v)))}</text>`;
     }
     const every = Math.ceil(rows.length / 8);
     rows.forEach((r, i) => { if (i % every === 0 || i === rows.length - 1) g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${esc(r.date.slice(5))}</text>`; });
@@ -32,25 +32,24 @@ const Charts = (() => {
       const lastI = rows.map((r) => r[l.key]).reduce((m, v, i) => (v != null ? i : m), -1);
       if (lastI >= 0 && l.endLabel) paths += `<text x="${x(lastI) - 4}" y="${y(rows[lastI][l.key]) - 6}" text-anchor="end" style="fill:${l.color};font-weight:600">${esc(fmt(rows[lastI][l.key]))}</text>`;
     }
-    if (marker != null) { const i = rows.findIndex((r) => r.date >= marker); if (i >= 0) paths += `<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H - B}" stroke="#151515" stroke-dasharray="2 3"/><text x="${x(i) + 4}" y="${T + 10}">fest</text>`; }
+    if (marker != null) { const i = rows.findIndex((r) => r.date >= marker); if (i >= 0) paths += `<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H - B}" stroke="#11110F" stroke-dasharray="2 3"/><text x="${x(i) + 4}" y="${T + 10}">fest</text>`; }
     const legend = `<div class="legend">${lines.map((l) => `<span><i style="background:${l.color}"></i>${esc(l.label)}</span>`).join("")}${yLabel ? `<span class="muted">${esc(yLabel)}</span>` : ""}</div>`;
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">${g}${paths}</svg>${legend}`;
   }
 
-  // steps: [{label, value}]
+  // steps: [{label, value}] as horizontal step cards with step-to-step conversion
   function funnel(steps) {
-    const max = Math.max(1, ...steps.map((s) => s.value || 0));
-    return `<div class="funnel">${steps.map((s, i) => {
+    return `<div class="funnel-h">${steps.map((s, i) => {
       const prev = i ? steps[i - 1].value : null;
-      const conv = prev ? `${Math.round((s.value / prev) * 100)}% of previous step` : "";
-      return `<div class="step"><span>${esc(s.label)}</span><div class="track"><i style="width:${(100 * (s.value || 0)) / max}%"></i></div><span class="num">${s.value ?? "–"}</span>${conv ? `<span></span><span class="conv">${conv}</span>` : ""}</div>`;
+      const conv = prev ? `${Math.round((s.value / prev) * 100)}% of previous` : "starting pool";
+      return `<div class="funnel-step"><div class="l">${esc(s.label)}</div><div class="n">${s.value ?? "–"}</div><div class="r">${conv}</div></div>`;
     }).join("")}</div>`;
   }
 
-  // rows: [{label, value, sub}]
-  function bars(rows, fmt = (v) => v, color = "var(--ink)") {
+  // rows: [{label, value}]
+  function bars(rows, fmt = (v) => v, color = "var(--accent)") {
     const max = Math.max(1, ...rows.map((r) => r.value || 0));
-    return `<div class="funnel">${rows.map((r) => `<div class="step"><span>${esc(r.label)}</span><div class="track"><i style="width:${(100 * (r.value || 0)) / max}%;background:${color}"></i></div><span class="num">${esc(fmt(r.value))}</span></div>`).join("")}</div>`;
+    return `<div class="bars">${rows.map((r) => `<div class="step"><span>${esc(r.label)}</span><div class="track"><i style="width:${(100 * (r.value || 0)) / max}%;background:${color}"></i></div><span class="num">${esc(fmt(r.value))}</span></div>`).join("")}</div>`;
   }
   return { line, funnel, bars, esc };
 })();

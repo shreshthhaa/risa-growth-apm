@@ -6,51 +6,67 @@
 <title>RISA · Sponsorship Growth Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=5">
 </head>
 <body>
-<header class="top">
-  <div class="brand"><span class="wordmark">RISA</span><span class="sub">Sponsorship Growth Center</span></div>
-  <nav id="tabs">
-    <button data-tab="overview" class="on">Overview</button>
-    <button data-tab="campaigns">Campaigns</button>
-    <button data-tab="pipeline">Pipeline</button>
-    <button data-tab="brands">Brands</button>
-    <button data-tab="plan">Plan &amp; tasks</button>
-    <button data-tab="data">Data &amp; settings</button>
-  </nav>
-  <div class="controls">
-    <label class="asof">As of <input type="date" id="asof"></label>
-    <label class="toggle" title="Switch off to see the original dataset only"><input type="checkbox" id="incApp" checked> app changes</label>
-    <button id="openCopilot" class="btn ink">Ask the copilot</button>
-  </div>
-</header>
-<div id="banner" class="banner" hidden></div>
-<main id="view"></main>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">RISA <span>Growth Center</span></div>
+    <div class="brand-sub">Sponsorship · CampusFest</div>
+    <nav class="nav" id="tabs">
+      <button data-tab="overview" class="on">Command center</button>
+      <button data-tab="campaigns">Campaigns</button>
+      <button data-tab="pipeline">Pipeline</button>
+      <button data-tab="brands">Brands</button>
+      <button data-tab="plan">Plan &amp; tasks</button>
+      <button data-tab="data">Data &amp; settings</button>
+    </nav>
+    <button id="openCopilot" class="btn primary cp-launch">Ask the copilot</button>
+    <div class="side-controls">
+      <div class="control"><label for="asof">Snapshot · end of day IST</label><input type="date" id="asof"></div>
+      <label class="toggle" title="Switch off to see the original dataset only"><input type="checkbox" id="incApp" checked> Include app changes</label>
+    </div>
+    <div class="sidebar-foot"><strong>North star</strong>Cash received before the fest. Signed or confirmed value is not cash.</div>
+  </aside>
+  <main class="main">
+    <div id="banner" class="banner" hidden></div>
+    <div id="view"></div>
+  </main>
+</div>
+<nav class="mobile-nav" id="mtabs">
+  <button data-tab="overview">Overview</button>
+  <button data-tab="campaigns">Campaigns</button>
+  <button data-tab="pipeline">Pipeline</button>
+  <button data-tab="brands">Brands</button>
+  <button data-tab="plan">Plan</button>
+  <button data-tab="data">Data</button>
+</nav>
 
 <aside id="copilot" class="copilot" aria-label="AI copilot">
   <div class="cp-head">
-    <div><b>Copilot</b><span class="muted small" id="cpModel"></span></div>
-    <div><button class="link" id="cpNew">New chat</button><button class="x" id="cpClose" aria-label="Close">×</button></div>
+    <div><strong>Growth Analyst Copilot</strong><div class="card-sub">Grounded in the selected snapshot<span id="cpModel"></span></div></div>
+    <div class="row"><button class="btn ghost small" id="cpNew">New chat</button><button class="close" id="cpClose" aria-label="Close">×</button></div>
   </div>
   <div class="cp-msgs" id="cpMsgs"></div>
-  <div class="cp-chips" id="cpChips"></div>
-  <form class="cp-form" id="cpForm">
-    <textarea id="cpInput" rows="2" placeholder="Ask about pipeline, campaigns, cash, a brand…"></textarea>
-    <button class="btn ink" id="cpSend">Send</button>
-  </form>
+  <div class="cp-foot">
+    <form class="cp-form" id="cpForm">
+      <textarea id="cpInput" rows="2" placeholder="e.g. Which campaign should we stop, and add a task for it?"></textarea>
+      <button class="btn primary" id="cpSend">Send</button>
+    </form>
+    <div class="cp-chips suggestions" id="cpChips"></div>
+  </div>
 </aside>
 
 <div id="modal" class="modal" hidden><div class="sheet" id="sheet"></div></div>
 <div id="toast" class="toast" hidden></div>
 
-<script src="js/config.js?v=4"></script>
-<script src="js/engine.js?v=4"></script>
-<script src="js/plan.js?v=4"></script>
-<script src="js/store.js?v=4"></script>
-<script src="js/charts.js?v=4"></script>
-<script src="js/ui.js?v=4"></script>
-<script src="js/copilot.js?v=4"></script>
+<script src="js/config.js?v=5"></script>
+<script src="js/engine.js?v=5"></script>
+<script src="js/plan.js?v=5"></script>
+<script src="js/store.js?v=5"></script>
+<script src="js/charts.js?v=5"></script>
+<script src="js/ui.js?v=5"></script>
+<script src="js/copilot.js?v=5"></script>
 </body>
 </html>
