@@ -51,37 +51,15 @@ const Charts = (() => {
     const max = Math.max(1, ...rows.map((r) => r.value || 0));
     return `<div class="bars">${rows.map((r) => `<div class="step"><span>${esc(r.label)}</span><div class="track"><i style="width:${(100 * (r.value || 0)) / max}%;background:${color}"></i></div><span class="num">${esc(fmt(r.value))}</span></div>`).join("")}</div>`;
   }
-  // points: [{label, x, y, r, color}] with x and y as shares 0..1; guides draw threshold lines
-  function scatter(points, { height = 280, xLabel = "", yLabel = "", xGuides = [], yGuides = [] } = {}) {
-    const W = 760, H = height, L = 46, R = 16, T = 22, B = 34;
-    if (!points.length) return `<p class="muted">No data yet for this date.</p>`;
-    const x = (v) => L + v * (W - L - R), y = (v) => T + (1 - v) * (H - T - B);
-    let g = "";
-    for (let i = 0; i <= 4; i++) {
-      const v = i / 4;
-      g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#E4DFD3"/><text x="${L - 6}" y="${y(v) + 3}" text-anchor="end">${v * 100}%</text>`;
-      g += `<text x="${x(v)}" y="${H - 18}" text-anchor="middle">${v * 100}%</text>`;
-    }
-    for (const q of xGuides) g += `<line x1="${x(q.v)}" x2="${x(q.v)}" y1="${T}" y2="${H - B}" stroke="#11110F" stroke-dasharray="3 4" opacity=".45"/><text x="${x(q.v) + 4}" y="${T + 10}">${esc(q.label)}</text>`;
-    for (const q of yGuides) g += `<line x1="${L}" x2="${W - R}" y1="${y(q.v)}" y2="${y(q.v)}" stroke="#11110F" stroke-dasharray="3 4" opacity=".45"/><text x="${W - R - 4}" y="${y(q.v) - 5}" text-anchor="end">${esc(q.label)}</text>`;
-    g += `<text x="${(L + W - R) / 2}" y="${H - 3}" text-anchor="middle" style="font-weight:600">${esc(xLabel)}</text>`;
-    g += `<text transform="translate(11 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" style="font-weight:600">${esc(yLabel)}</text>`;
-    // place labels top to bottom, nudging a label down when it would overlap one already placed
-    const placed = [];
-    const items = points.map((p) => {
-      const cx = x(Math.min(1, p.x || 0)), cy = y(Math.min(1, p.y || 0)), r = p.r || 7;
-      return { p, cx, cy, r, right: cx < W - 190, w: String(p.label).length * 6.4 };
-    }).sort((a, b) => a.cy - b.cy || a.cx - b.cx);
-    for (const it of items) {
-      const lx = it.right ? it.cx + it.r + 5 : it.cx - it.r - 5 - it.w;
-      let ly = it.cy + 3.5;
-      while (placed.some((q) => Math.abs(q.y - ly) < 13 && lx < q.x + q.w && q.x < lx + it.w)) ly += 13;
-      placed.push({ x: lx, y: ly, w: it.w });
-      it.ly = ly;
-    }
-    const pts = [...items].sort((a, b) => b.r - a.r).map(({ p, cx, cy, r, right, ly }) =>
-      `<g><title>${esc(p.title || p.label)}</title><circle cx="${cx}" cy="${cy}" r="${r}" fill="${p.color}" fill-opacity=".85" stroke="#fff" stroke-width="1.5"/><text x="${right ? cx + r + 5 : cx - r - 5}" y="${ly}" text-anchor="${right ? "start" : "end"}" style="fill:var(--ink);font-size:11px;font-weight:600">${esc(p.label)}</text></g>`).join("");
-    return `<div class="chart-x"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" style="min-width:${Math.round(W * 0.78)}px">${g}${pts}</svg></div>`;
+  // rows: [{label, tag, color, rates: [{name, v, marks: [{v, label}]}]}], rates are shares 0..1
+  function rates(rows) {
+    const p = (v) => `${Math.round((v || 0) * 100)}%`;
+    return `<div class="rates">${rows.map((r) => `<div class="rate-row">
+      <div class="rate-name"><b>${esc(r.label)}</b>${r.tag || ""}</div>
+      ${r.rates.map((x) => `<div class="rate-bar"><span class="rl">${esc(x.name)}</span>
+        <div class="rtrack"><i style="width:${Math.min(100, (x.v || 0) * 100)}%;background:${r.color}"></i>${(x.marks || []).map((m) => `<s style="left:${m.v * 100}%" title="${esc(m.label)}"></s>`).join("")}</div>
+        <span class="num">${p(x.v)}</span></div>`).join("")}
+    </div>`).join("")}</div>`;
   }
-  return { line, funnel, bars, scatter, esc };
+  return { line, funnel, bars, rates, esc };
 })();

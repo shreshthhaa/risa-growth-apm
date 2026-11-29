@@ -262,3 +262,16 @@ details.more > *:not(summary) { margin-top: 6px; }
 .askbar-chips .chip { border: 1px solid var(--line); background: var(--white); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; color: var(--ink2); cursor: pointer; }
 .askbar-chips .chip:hover { border-color: var(--accent); color: var(--accent); }
 .chart-x { overflow-x: auto; }
+
+/* campaign rate bars */
+.rates { display: grid; gap: 4px; }
+.rate-row { display: grid; grid-template-columns: minmax(180px, 1.1fr) 1fr 1fr; gap: 8px 22px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--soft); }
+.rate-row:last-child { border-bottom: 0; }
+.rate-name { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; }
+.rate-bar { display: grid; grid-template-columns: 1fr 44px; gap: 3px 8px; align-items: center; }
+.rate-bar .rl { grid-column: 1 / -1; font-size: 11px; color: var(--muted); }
+.rtrack { position: relative; height: 10px; background: var(--soft); border-radius: 999px; }
+.rtrack i { display: block; height: 100%; border-radius: 999px; min-width: 3px; }
+.rtrack s { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink); opacity: .55; text-decoration: none; }
+.rate-bar .num { text-align: right; font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .rate-row { grid-template-columns: 1fr; gap: 8px; } }

@@ -172,7 +172,7 @@ The Growth Center applies the same logic to live data. It flags each campaign:
 
 **Screens:**
 - **Overview:** an "Ask the AI copilot anything" box with example questions, KPIs vs the dated targets, a pace chart (partners vs goal), confirmed value over time, outreach touches per week, a "needs attention" list, the funnel, and value and pipeline by campaign.
-- **Campaigns:** a chart of meeting rate against win rate for each campaign, with the 15% stop floor and the 50% / 40% scale bars drawn on it, so you can see where each campaign leaks. Below it: funnel, rates, bottleneck, flag, budget and spend, cost per meeting and per partner. You can edit the plan, status, budget and spend, log activity, and add tasks.
+- **Campaigns:** a "where each campaign leaks" chart: for each campaign, one bar for the share of brands that reached a meeting and one for the share of deals confirmed, with tick marks at the 15% stop floor and the 50% / 40% scale bars. Below it: funnel, rates, bottleneck, flag, budget and spend, cost per meeting and per partner. You can edit the plan, status, budget and spend, log activity, and add tasks.
 - **Pipeline:** every opportunity at the as-of date. Updating a stage adds a new dated version, so history is kept. You can record payments to track real cash collected.
 - **Brands:** qualification status and activity. You can change qualification and log outreach. Clicking a brand opens its full timeline.
 - **Plan & tasks:** the target model, a bar chart of the five bets' scores, the five bets (each with team, cost, weeks and live signals), a task list and a decision log.

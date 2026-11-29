@@ -51,6 +51,7 @@ function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = fal
 const dateFmt = (s) => (s ? new Date(s).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" }) : "–");
 const ts = (day, time = "20:00:00") => `${day}T${time}+05:30`;
 const FLAG_RULE = { Scale: "50%+ reach a meeting, 40%+ win, 3+ confirmed", Fix: "5+ deals open, none confirmed", Stop: "25+ touched, <15% meet, none confirmed", Watch: "Not enough signal yet" };
+const FLAG_ORDER = ["Scale", "Watch", "Fix", "Stop", "Too"];
 const FLAG_COLOR = { Scale: "var(--good)", Fix: "#C98A10", Stop: "var(--bad)", Watch: "var(--accent)", Too: "#9a958a" };
 const flagPill = (f) => { const k = String(f).split(" ")[0]; return `<span class="pill f-${esc(k)}" title="${esc(FLAG_RULE[k] || "")}">${esc(f)}</span>`; };
 const stPill = (s) => `<span class="st ${esc(s)}">${esc(STAGE_LABEL[s] || s)}</span>`;
@@ -134,9 +135,13 @@ function viewCampaigns() {
   return `
   ${topbar("Campaigns", "Each sponsor outreach campaign with its funnel, results and a scale / fix / stop flag. Click a row for detail.", "", `<button class="btn primary" data-act="newCampaign">+ New campaign</button>`)}
   <div class="legend-row">${flagPill("Scale")}${flagPill("Fix")}${flagPill("Stop")}${flagPill("Watch")}<span class="muted">Hover a flag for the rule</span></div>
-  <div class="card" style="margin-bottom:14px">${cardHead("Where each campaign leaks", "Across: share of brands that reached a meeting. Up: share of deals confirmed. Bigger dot = more brands touched.")}
-    ${Charts.scatter(camps.map((c) => ({ label: c.campaign_name, x: c.meeting_rate, y: c.win_rate, r: 6 + Math.sqrt(c.brands_touched || 0) * 1.1, color: FLAG_COLOR[String(c.flag).split(" ")[0]] || "#9a958a", title: `${c.campaign_name}: meeting ${pct(c.meeting_rate)}, win ${pct(c.win_rate)}, ${c.brands_touched} brands · ${c.flag}` })),
-      { xLabel: "Meeting rate", yLabel: "Win rate", xGuides: [{ v: 0.15, label: "15% stop floor" }, { v: 0.5, label: "50% scale bar" }], yGuides: [{ v: 0.4, label: "40% scale bar" }] })}
+  <div class="card" style="margin-bottom:14px">${cardHead("Where each campaign leaks", "Two steps for each campaign: how many brands got to a meeting, and how many deals were confirmed. Tick marks show the rules: a meeting rate under 15% means stop; 50%+ meetings and 40%+ deals confirmed means scale.")}
+    ${Charts.rates([...camps].sort((a, b) => FLAG_ORDER.indexOf(String(a.flag).split(" ")[0]) - FLAG_ORDER.indexOf(String(b.flag).split(" ")[0]) || (b.meeting_rate || 0) - (a.meeting_rate || 0)).map((c) => ({
+      label: c.campaign_name, tag: flagPill(c.flag), color: FLAG_COLOR[String(c.flag).split(" ")[0]] || "#9a958a",
+      rates: [
+        { name: `Reached a meeting (${c.brands_with_meeting} of ${c.brands_touched} brands)`, v: c.meeting_rate, marks: [{ v: 0.15, label: "15% stop floor" }, { v: 0.5, label: "50% scale bar" }] },
+        { name: `Deals confirmed (${c.confirmed} of ${c.opportunities})`, v: c.win_rate, marks: [{ v: 0.4, label: "40% scale bar" }] },
+      ] })))}
   </div>
   <div class="card tablewrap"><table>
     <thead><tr><th>Campaign</th><th>Status</th><th class="n">Brands</th><th class="n">Responded</th><th class="n">Meetings</th><th class="n">Qualified</th><th class="n">Opps</th><th class="n">Confirmed</th><th class="n">Value</th><th class="n">Meeting %</th><th class="n">Win %</th><th>Bottleneck</th><th class="n">Spend</th><th class="n">₹/partner</th><th>Flag</th></tr></thead>
@@ -264,8 +269,8 @@ function viewData() {
   <div class="grid g2e">
     <div class="card">${cardHead("The data", "", badge("data", "source"))}
       <p class="small muted">${m.history_start} → ${m.history_end}</p>
-      <table><thead><tr><th>Table</th><th class="n">Source rows</th><th class="n">Duplicates removed</th><th class="n">Used</th></tr></thead><tbody>
-      ${Object.entries(m.dedupe_report).map(([k, v]) => `<tr><td>${k}</td><td class="n">${v.source_rows}</td><td class="n">${v.duplicates_removed}</td><td class="n">${v.rows}</td></tr>`).join("")}</tbody></table>
+      <div class="tablewrap"><table><thead><tr><th>Table</th><th class="n">Source rows</th><th class="n">Duplicates removed</th><th class="n">Used</th></tr></thead><tbody>
+      ${Object.entries(m.dedupe_report).map(([k, v]) => `<tr><td>${k}</td><td class="n">${v.source_rows}</td><td class="n">${v.duplicates_removed}</td><td class="n">${v.rows}</td></tr>`).join("")}</tbody></table></div>
       <details class="more"><summary>Rules applied</summary><ul class="dlist">
         <li>A selected date means the end of that day in India time. Nothing dated later is used.</li>
         <li>Deal stage and qualification histories are full-state versions. The latest version on or before the date wins, and versions are never added up.</li>
